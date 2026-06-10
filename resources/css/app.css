@@ -1,0 +1,229 @@
+/* CrappyWeb – Bootstrap 5 custom skin */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --cw-red: #dc3545;
+    --cw-dark: #1a1a2e;
+    --cw-darker: #16213e;
+    --cw-accent: #e94560;
+    --cw-sidebar: #0f3460;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Safety Banner */
+.safety-banner {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid #a71d2a;
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+}
+
+/* Navbar */
+.navbar-dark.navbar-cw {
+    background: linear-gradient(135deg, var(--cw-dark), var(--cw-darker));
+    border-bottom: 3px solid var(--cw-accent);
+}
+
+.navbar-brand .brand-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+.navbar-brand .brand-name span {
+    color: var(--cw-accent);
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--cw-dark);
+    min-height: calc(100vh - 100px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.75);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: rgba(233,69,96,0.2);
+    color: #fff;
+}
+
+.sidebar .nav-link i {
+    width: 1.5rem;
+}
+
+/* Challenge cards */
+.challenge-card {
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.challenge-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.challenge-card.solved {
+    border-color: #198754;
+    background-color: #f0fff4;
+}
+
+.challenge-card .card-header {
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1rem;
+}
+
+/* Difficulty badges */
+.badge-easy   { background-color: #198754; color: #fff; }
+.badge-medium { background-color: #fd7e14; color: #fff; }
+.badge-hard   { background-color: #dc3545; color: #fff; }
+
+/* Challenge page sections */
+.challenge-section {
+    border-left: 4px solid #6c757d;
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.challenge-section.section-learn    { border-color: #0dcaf0; }
+.challenge-section.section-why      { border-color: #6f42c1; }
+.challenge-section.section-scenario { border-color: #fd7e14; }
+.challenge-section.section-guide    { border-color: #0d6efd; }
+.challenge-section.section-vapt     { border-color: #20c997; }
+.challenge-section.section-evidence { border-color: #6c757d; }
+.challenge-section.section-remediation { border-color: #198754; }
+.challenge-section.section-explanation { border-color: #dc3545; }
+
+.challenge-section h4 {
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+}
+
+/* Code blocks */
+.code-block {
+    background: #1e2130;
+    color: #a8b2d8;
+    border-radius: 8px;
+    padding: 1.25rem;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    border: 1px solid #2a2f45;
+}
+
+.code-block .vulnerable-line {
+    background: rgba(220, 53, 69, 0.2);
+    display: block;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
+}
+
+/* Hint tiers */
+.hint-tier-1 { border-left-color: #ffc107; }
+.hint-tier-2 { border-left-color: #fd7e14; }
+.hint-tier-3 { border-left-color: #dc3545; }
+
+/* Flag submit area */
+.flag-submit-area {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.flag-submit-area.solved {
+    border-color: #198754;
+    background: #f0fff4;
+}
+
+/* Progress ring */
+.progress-donut {
+    width: 60px;
+    height: 60px;
+}
+
+/* Vulnerability overview cards */
+.vuln-card {
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.2s;
+}
+
+.vuln-card:hover { transform: translateY(-2px); }
+
+/* Category group headers */
+.category-header {
+    background: linear-gradient(135deg, var(--cw-dark), var(--cw-sidebar));
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* OWASP badge */
+.owasp-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.25em 0.6em;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+/* Solved checkmark overlay */
+.solved-overlay {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 28px;
+    height: 28px;
+    background: #198754;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+/* Security level toggle */
+.security-level-toggle .btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar { min-height: auto; }
+}

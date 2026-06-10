@@ -1,0 +1,105 @@
+# ============================================================
+#  CrappyWeb – deliberately vulnerable cybersecurity lab
+#  FOR LOCAL / ISOLATED USE ONLY – never expose to the internet
+# ============================================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: crappyweb_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+      - vendor_data:/var/www/vendor
+      - node_modules_data:/var/www/node_modules
+      - public_build_data:/var/www/public/build
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - crappyweb_net
+
+  webserver:
+    image: nginx:1.25-alpine
+    container_name: crappyweb_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www
+      - public_build_data:/var/www/public/build
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - crappyweb_net
+
+  db:
+    image: mysql:8.0
+    container_name: crappyweb_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: crappyweb
+      MYSQL_ROOT_PASSWORD: crappyweb_root
+      MYSQL_USER: crappyweb
+      MYSQL_PASSWORD: crappyweb_pass
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcrappyweb_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - crappyweb_net
+
+  # ── Mocked internal services for SSRF (A10) challenge ──────────────────
+  # These are FAKE services inside the Docker network only.
+  # Egress from the SSRF challenge endpoint is restricted to these hosts.
+  internal-api:
+    image: nginx:1.25-alpine
+    container_name: crappyweb_internal_api
+    restart: unless-stopped
+    volumes:
+      - ./docker/ssrf-mocks/internal-api:/usr/share/nginx/html:ro
+      - ./docker/ssrf-mocks/nginx-mock.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      crappyweb_net:
+        aliases:
+          - internal-api
+    # No external port exposure — only reachable inside crappyweb_net
+
+  metadata-mock:
+    image: nginx:1.25-alpine
+    container_name: crappyweb_metadata_mock
+    restart: unless-stopped
+    volumes:
+      - ./docker/ssrf-mocks/metadata:/usr/share/nginx/html:ro
+      - ./docker/ssrf-mocks/nginx-mock.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      crappyweb_net:
+        aliases:
+          - metadata.internal
+    # Simulates a cloud-metadata style endpoint — completely fake
+
+volumes:
+  dbdata:
+  vendor_data:
+  node_modules_data:
+  public_build_data:
+
+networks:
+  crappyweb_net:
+    driver: bridge
+    # Restrict to internal-only; app containers have no public routing
+    internal: false   # must be false so the app container can do composer install, etc.
+    # Real egress blocking is done at the application layer for the SSRF challenge

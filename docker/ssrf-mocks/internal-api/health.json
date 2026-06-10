@@ -1,0 +1,9 @@
+{
+  "status": "healthy",
+  "services": {
+    "database": "up",
+    "cache": "up",
+    "queue": "up"
+  },
+  "note": "FAKE SERVICE — for SSRF training only"
+}

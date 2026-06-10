@@ -1,0 +1,8 @@
+{
+  "environment": "production-internal",
+  "database_host": "db.crappyweb.internal",
+  "database_name": "crappyweb_prod",
+  "secret_key": "FAKE-SECRET-DO-NOT-USE-abc123xyz",
+  "debug": false,
+  "note": "FAKE CONFIG — for SSRF training only"
+}

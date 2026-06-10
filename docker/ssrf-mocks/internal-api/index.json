@@ -1,0 +1,10 @@
+{
+  "service": "CrappyWeb Internal API",
+  "version": "1.0.0",
+  "endpoints": [
+    "/users",
+    "/config",
+    "/health"
+  ],
+  "note": "FAKE SERVICE — for SSRF training only"
+}

@@ -1,0 +1,8 @@
+{
+  "users": [
+    {"id": 1, "username": "admin", "role": "administrator", "email": "admin@crappyweb.internal"},
+    {"id": 2, "username": "svc_deploy", "role": "service_account", "email": "deploy@crappyweb.internal"}
+  ],
+  "flag": "CW-A10-SSRF-INTERNAL-API-dis7k",
+  "note": "FAKE DATA — for SSRF training only"
+}

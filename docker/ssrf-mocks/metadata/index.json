@@ -1,0 +1,18 @@
+{
+  "instance-id": "i-0fakefakefake1234",
+  "instance-type": "t3.medium",
+  "local-ipv4": "10.0.1.42",
+  "public-ipv4": "0.0.0.0",
+  "iam": {
+    "security-credentials": {
+      "fake-role": {
+        "AccessKeyId": "FAKEKEYID1234567890",
+        "SecretAccessKey": "FAKESECRETKEY/FakeSecret+FakeSecret",
+        "Token": "FAKETOKEN//////////FAKETOKEN",
+        "Expiration": "2099-01-01T00:00:00Z",
+        "Type": "AWS-HMAC"
+      }
+    }
+  },
+  "note": "FAKE METADATA — simulates cloud IMDS for SSRF training only. Not real credentials."
+}

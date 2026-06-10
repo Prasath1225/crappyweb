@@ -39,7 +39,7 @@ It lives in the same family as DVWA, Juice Shop, and WebGoat — but focuses on:
 
 ## Challenge Overview
 
-CrappyWeb ships **23 challenges** across 9 OWASP Top 10 categories:
+CrappyWeb ships **25 challenges** across 9 OWASP Top 10 categories:
 
 | OWASP ID | Category | Challenge | Difficulty |
 |----------|----------|-----------|------------|

@@ -28,6 +28,12 @@ WORKDIR /var/www
 # Copy application
 COPY . .
 
+# Ensure required directories exist before composer runs
+RUN mkdir -p bootstrap/cache storage/framework/sessions \
+             storage/framework/views storage/framework/cache \
+             storage/logs \
+    && chmod -R 775 bootstrap/cache storage
+
 # Install PHP deps (--no-scripts avoids artisan package:discover firing before autoloader exists)
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && php artisan package:discover --ansi

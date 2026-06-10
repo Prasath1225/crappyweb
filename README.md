@@ -338,5 +338,5 @@ MIT — see [LICENSE](LICENSE)
 ---
 
 <p align="center">
-  Built for the cybersecurity community. Use responsibly. Happy hacking. 🔐
+  Built for the cybersecurity community by <a href="https://github.com/Prasath1225">Prasath1225</a>. Use responsibly. Happy hacking. 🔐
 </p>

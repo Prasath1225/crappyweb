@@ -3,6 +3,8 @@
 #  FOR LOCAL / ISOLATED USE ONLY – never expose to the internet
 # ============================================================
 
+name: crappyweb
+
 services:
   app:
     build:

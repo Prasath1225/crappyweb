@@ -164,7 +164,7 @@ Open **http://localhost:8080** in your browser (allow ~60 seconds on first run f
 The entrypoint script automatically:
 - Generates the Laravel app key
 - Runs all database migrations
-- Seeds the database (users, categories, all 23 challenges, tickets)
+- Seeds the database (users, categories, all 25 challenges, tickets)
 
 ### Stopping the lab
 

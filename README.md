@@ -138,33 +138,17 @@ Every challenge includes **10 structured learning sections**:
 
 **Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose (v2)
 
-### Option A — One-command start (recommended)
+### Fresh install (first time)
 
 ```bash
 git clone https://github.com/Prasath1225/crappyweb.git
 cd crappyweb
 cp .env.example .env
-chmod +x start.sh && ./start.sh
-```
-
-The `start.sh` script automatically cleans up old containers, builds the image, starts all services, and waits until the app is ready.
-
-### Option B — Manual steps
-
-```bash
-git clone https://github.com/Prasath1225/crappyweb.git
-cd crappyweb
-cp .env.example .env
-docker compose down --remove-orphans   # clean up any old containers first
 docker compose up --build
 ```
 
-Open **http://localhost:8080** in your browser (allow ~60 seconds on first run for DB migrations and seeding).
-
-The entrypoint script automatically:
-- Generates the Laravel app key
-- Runs all database migrations
-- Seeds the database (users, categories, all 25 challenges, tickets)
+Open **http://localhost:8080** in your browser.  
+Allow ~2 minutes on first run — Docker builds the PHP image, installs dependencies, runs migrations, and seeds all 23 challenges automatically.
 
 ### Stopping the lab
 
@@ -172,7 +156,24 @@ The entrypoint script automatically:
 docker compose down
 ```
 
-### First-time build taking too long?
+### Starting again after stopping
+
+```bash
+docker compose up
+```
+
+> No `--build` needed unless you change code.
+
+### Reinstalling from scratch (wipe all data)
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+The `-v` flag removes the database volume so everything reseeds cleanly.
+
+### Build taking too long?
 
 Check live logs in a second terminal:
 ```bash

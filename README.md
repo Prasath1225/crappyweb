@@ -136,26 +136,48 @@ Every challenge includes **10 structured learning sections**:
 
 ## Quick Start
 
-**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose (v2)
+
+### Option A — One-command start (recommended)
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Prasath1225/crappyweb.git
 cd crappyweb
-
-# 2. Copy environment config
 cp .env.example .env
+chmod +x start.sh && ./start.sh
+```
 
-# 3. Build and start everything (first run takes ~2 minutes)
+The `start.sh` script automatically cleans up old containers, builds the image, starts all services, and waits until the app is ready.
+
+### Option B — Manual steps
+
+```bash
+git clone https://github.com/Prasath1225/crappyweb.git
+cd crappyweb
+cp .env.example .env
+docker compose down --remove-orphans   # clean up any old containers first
 docker compose up --build
 ```
 
-Open **http://localhost:8080** in your browser.
+Open **http://localhost:8080** in your browser (allow ~60 seconds on first run for DB migrations and seeding).
 
 The entrypoint script automatically:
 - Generates the Laravel app key
 - Runs all database migrations
 - Seeds the database (users, categories, all 23 challenges, tickets)
+
+### Stopping the lab
+
+```bash
+docker compose down
+```
+
+### First-time build taking too long?
+
+Check live logs in a second terminal:
+```bash
+docker compose logs -f app
+```
 
 ---
 
